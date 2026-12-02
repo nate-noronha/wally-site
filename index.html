@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wally — AI Hardware Prototyping Assistant for HMC &amp; 5C Makers</title>
+  <meta name="description" content="Wally turns Harvey Mudd and 5C student hardware ideas into shop-specific build plans, campus stockroom BOMs, visual block diagrams, and step-by-step guidance.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="top-nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Wally home">
+        <span class="brand-mark" aria-hidden="true">MAKE</span>
+        <span class="brand-name">Wally</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#demo-video">Video</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#architecture">Built</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://e190-final-project-production.up.railway.app" target="_blank" rel="noopener noreferrer">Try Live App</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. THE HEADLINE -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <article class="container hero-inner">
+        <p class="eyebrow">Harvey Mudd College &bull; E190BO AI-Amplified Prototyping</p>
+        <h1 id="hero-heading">Wally</h1>
+        <p class="hero-pitch">
+          An AI hardware prototyping copilot that turns Harvey Mudd and 5C student project ideas into
+          shop-specific build plans, campus stockroom BOMs, and calm step-by-step guidance.
+        </p>
+        <p class="hero-actions">
+          <a class="btn-primary" href="https://e190-final-project-production.up.railway.app" target="_blank" rel="noopener noreferrer">
+            Open Live App &rarr;
+          </a>
+          <a class="btn-secondary" href="#demo-video">
+            Watch 2-Min Demo
+          </a>
+        </p>
+        <ul class="hero-highlights" aria-label="Core capabilities">
+          <li>Discovery Interview &rarr; Plan Overview &rarr; Step-by-Step Build</li>
+          <li>HMC Machine Shop, Makerspace, Wood Shop &amp; EE Stockroom</li>
+          <li>Powered by Google Gemini &amp; PostgreSQL on Railway</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 2. THE DEMO VIDEO -->
+    <section id="demo-video" class="section section-tinted" aria-labelledby="heading-video">
+      <article class="container">
+        <header class="section-header">
+          <p class="section-kicker">01 &bull; Demo Video</p>
+          <h2 id="heading-video">See Wally in Action</h2>
+          <p class="section-lead">
+            A two-to-three minute walkthrough: the shop-floor barrier students face, Wally decomposing a hardware build live with Gemini, and what user testing changed.
+          </p>
+        </header>
+
+        <!--
+          TO EMBED YOUR YOUTUBE VIDEO:
+          1. Upload your 2–3 min screen recording to YouTube (Unlisted is fine).
+          2. Copy the 11-character video ID from https://youtu.be/VIDEO_ID.
+          3. Replace the <aside class="video-placeholder"> below with:
+             <iframe
+               src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+               title="Wally Prototyping Assistant — 2-Minute Demo Video"
+               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+               referrerpolicy="strict-origin-when-cross-origin"
+               allowfullscreen>
+             </iframe>
+        -->
+        <figure class="video-shell">
+          <aside class="video-placeholder" aria-label="Demo video placeholder">
+            <span class="video-badge">[ASK ME] &bull; Demo Video Ready to Embed</span>
+            <h3>YouTube Demo Video Slot (2&ndash;3 Minutes)</h3>
+            <p>
+              Paste your unlisted YouTube link into <code>index.html</code> (or send the link to embed it automatically) so Demo Day visitors can watch right here on their phone.
+            </p>
+            <ol class="video-outline">
+              <li><strong>0:00&ndash;0:20 &middot; The Problem:</strong> Why 5C personal builds stall at the shop door</li>
+              <li><strong>0:20&ndash;1:50 &middot; Live Demo:</strong> Idea &rarr; Clarifying questions &rarr; Block diagram &amp; BOM &rarr; Step-by-step build</li>
+              <li><strong>1:50&ndash;2:20 &middot; What Testing Changed:</strong> Removing cluttered dashboards &amp; rigid sign-off locks</li>
+              <li><strong>2:20&ndash;2:30 &middot; Close:</strong> Wally name &amp; live app URL</li>
+            </ol>
+          </aside>
+          <figcaption class="media-caption">
+            Hosted via YouTube embed so the portfolio page stays lightweight on outdoor Demo Day cellular data.
+          </figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <!-- 3. THE PROBLEM -->
+    <section id="problem" class="section" aria-labelledby="heading-problem">
+      <article class="container">
+        <header class="section-header">
+          <p class="section-kicker">02 &bull; The Problem</p>
+          <h2 id="heading-problem">Personal Hardware Ideas Stall at the Shop Door</h2>
+          <p class="section-lead">
+            Creative 5C students&mdash;especially underclassmen, software/EE students crossing into machining, and non-Mudd makers&mdash;have ambitious hardware ideas, but walking into Harvey Mudd&rsquo;s shops without a campus-grounded plan is intimidating.
+          </p>
+        </header>
+
+        <blockquote class="pov-card">
+          <p class="card-label">Point-of-View Statement</p>
+          <p class="pov-text">
+            <strong>5C students with multi-domain hardware ideas</strong> need to break ideas into
+            <strong>HMC-shop-specific steps</strong>, match parts to <strong>free campus stock</strong>,
+            and navigate machine safety clearly&mdash;<strong>because</strong> personal builds stall at the shop door:
+            generic online tutorials assume you own a home garage, don&rsquo;t know what is already free in Mudd
+            stockrooms, and ignore shop-floor safety rules.
+          </p>
+        </blockquote>
+
+        <blockquote class="quote-card">
+          <p>
+            &ldquo;I had the whole build idea sketched in my notebook for weeks and walked past the Makerspace every day&mdash;I just didn&rsquo;t want to walk in looking clueless about where to start, or accidentally touch a machine I wasn&rsquo;t supposed to use.&rdquo;
+          </p>
+          <footer>&mdash; Prospective 5C Student Builder, user discovery interview</footer>
+        </blockquote>
+
+        <ul class="voices-grid" aria-label="Three perspectives from user discovery">
+          <li class="voice-card">
+            <h3>Underclassman Builder</h3>
+            <p>
+              Tabs between YouTube builds, Reddit, and McMaster-Carr building an expensive shopping cart from scratch&mdash;unaware that aluminum bar stock, fasteners, and common components are already free on campus.
+            </p>
+          </li>
+          <li class="voice-card">
+            <h3>Cross-Campus 5C Maker</h3>
+            <p>
+              Sticks to cardboard or basic 3D printing and avoids the Machine Shop or Wood Shop because they don&rsquo;t know which room houses which tool or how to ask without feeling out of place.
+            </p>
+          </li>
+          <li class="voice-card">
+            <h3>Shop Steward Proctor</h3>
+            <p>
+              Fields repetitive walk-in questions (&ldquo;Do we have M4 bolts?&rdquo;, &ldquo;Can I laser-cut this?&rdquo;) while monitoring hazardous tools where generic AI advice ignores fixturing, spindle RPMs, and shop norms.
+            </p>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 4. HOW IT WORKS -->
+    <section id="how-it-works" class="section section-tinted" aria-labelledby="heading-how-it-works">
+      <article class="container">
+        <header class="section-header">
+          <p class="section-kicker">03 &bull; How It Works</p>
+          <h2 id="heading-how-it-works">From Rough Idea to Step-by-Step Shop Execution</h2>
+          <p class="section-lead">
+            Wally guides students through three calm stages&mdash;first clarifying their vision, then mapping the full system architecture and campus BOM, and finally focusing on one build step at a time.
+          </p>
+        </header>
+
+        <ol class="screenshots-grid">
+          <li class="screenshot-item">
+            <figure class="shot-card">
+              <img
+                src="images/app-landing.jpg"
+                alt="Wally landing screen styled after HMC MAKE with a gold left project sidebar, private account sign-in button, and an anchored bottom chat prompt bar"
+                width="1280"
+                height="820"
+              >
+              <figcaption>
+                <strong>1. Describe your build &amp; clarify vision.</strong>
+                Start directly in the anchored chat bar. Wally asks 3&ndash;5 targeted discovery questions about constraints, dimensions, budget, and preferred campus shops before generating a plan.
+              </figcaption>
+            </figure>
+          </li>
+
+          <li class="screenshot-item">
+            <figure class="shot-card">
+              <img
+                src="images/app-plan-overview.jpg"
+                alt="Wally Plan Overview mode displaying a Dual-Axis Solar Tracker Gimbal Assembly summary, Bill of Materials count showing 3 parts on campus and 1 external order, and a visual Mermaid system block diagram"
+                width="1280"
+                height="820"
+                loading="lazy"
+              >
+              <figcaption>
+                <strong>2. Plan Overview &amp; visual Block Diagram.</strong>
+                See the big picture before touching a machine: a Mermaid subsystem block diagram, campus vs. external BOM counts, curated external guides, and ordered fabrication steps.
+              </figcaption>
+            </figure>
+          </li>
+
+          <li class="screenshot-item">
+            <figure class="shot-card">
+              <img
+                src="images/app-build-mode.jpg"
+                alt="Wally Step-by-Step Build Mode focused on OP 01 Stock Preparation and Facing on Clausing Lathe with a progress bar, step-scoped Gemini chat bar, and the expanded Subsystems and Shop Tools drawer showing the Bill of Materials table"
+                width="1280"
+                height="820"
+                loading="lazy"
+              >
+              <figcaption>
+                <strong>3. Step-by-Step Build Mode &amp; Campus BOM.</strong>
+                Focus on one operation at a time with step-scoped chat, Highlight-to-Ask quoting, forkable Electrical vs. Mechanical chat branches, and a collapsible Campus Stockroom &amp; BOM drawer.
+              </figcaption>
+            </figure>
+          </li>
+        </ol>
+
+        <aside class="llm-callout" aria-labelledby="heading-llm">
+          <h3 id="heading-llm">What the LLM (Google Gemini) Does That Nothing Else Could</h3>
+          <ul class="llm-points">
+            <li>
+              <strong>Adaptive Discovery Interview:</strong> Instead of guessing missing dimensions or constraints, Gemini generates tailored clarifying questions based on the student&rsquo;s specific hardware concept.
+            </li>
+            <li>
+              <strong>Cross-Domain Shop Decomposition:</strong> Static checklists cannot synthesize mechanical machining, electronics, firmware, and assembly steps tailored to an arbitrary personal build while mapping parts to HMC stockrooms and generating a system block diagram.
+            </li>
+            <li>
+              <strong>Step-Scoped &amp; Forkable Engineering Q&amp;A:</strong> Gemini answers troubleshooting questions grounded in the exact operation on screen, supports branching separate Electrical and Mechanical discussion threads from the same message, and tailors guidance to teammate ownership in group builds.
+            </li>
+          </ul>
+        </aside>
+      </article>
+    </section>
+
+    <!-- 5. HOW IT GOT HERE -->
+    <section id="process" class="section" aria-labelledby="heading-process">
+      <article class="container">
+        <header class="section-header">
+          <p class="section-kicker">04 &bull; How It Got Here</p>
+          <h2 id="heading-process">Design Evolution: From Paper Sketch to Shipped Product</h2>
+          <p class="section-lead">
+            Every major shift in Wally came directly from putting sketches and working prototypes in front of classmates, makers, and shop stewards.
+          </p>
+        </header>
+
+        <ol class="timeline-grid">
+          <li class="timeline-card">
+            <figure>
+              <img
+                src="images/process-paper-sketch.jpg"
+                alt="Hand-drawn pencil wireframe showing a left Projects sidebar, central Active Window for building instructions, bottom chat bar, and a top-right simplified instruction toggle"
+                width="1200"
+                height="788"
+                loading="lazy"
+              >
+              <figcaption>
+                <span class="step-pill">Stage 1 &bull; Paper Sketch</span>
+                <h3>Testing a Split-Pane Workspace</h3>
+                <p>
+                  Peers liked having chat beside instructions, but pointed at the blank space asking:
+                  <em>&ldquo;Which shop do I walk into? Does Mudd already have these parts?&rdquo;</em>
+                  We scrapped the vague &ldquo;simplified toggle&rdquo; and added explicit campus facilities and a Campus vs. External BOM.
+                </p>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li class="timeline-card">
+            <figure>
+              <img
+                src="images/process-early-dashboard.jpg"
+                alt="Early stark black-and-white web prototype titled Architect and Maker showing four navigation tabs, five subsystem filter buttons, a specification brief form, and manufacturing steps all stacked on one screen"
+                width="1200"
+                height="800"
+                loading="lazy"
+              >
+              <figcaption>
+                <span class="step-pill">Stage 2 &bull; Early Prototype</span>
+                <h3>Proving Gemini Works&mdash;and Spotting Clutter</h3>
+                <p>
+                  Our first coded prototype proved end-to-end Gemini decomposition and PostgreSQL persistence,
+                  but packing 4 tabs, subsystem filters, forms, BOM tables, and chat onto one screen recreated the exact overwhelm we set out to remove.
+                </p>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li class="timeline-card">
+            <figure>
+              <img
+                src="images/process-safety-gate.jpg"
+                alt="Screenshot of early Steward Safety Sign-Off gate locking Bridgeport Mill operation OP 02 behind a dashed warning box and Request Steward Safety Sign-Off button"
+                width="1080"
+                height="1060"
+                loading="lazy"
+              >
+              <figcaption>
+                <span class="step-pill">Stage 3 &bull; Testing Pivot</span>
+                <h3>Replacing Hard Safety Locks With Calm Guidance</h3>
+                <p>
+                  Design Review testing showed that hard-locking step completion behind an in-app Steward sign-off queue added artificial friction during real builds.
+                  We removed rigid locks so students check off steps freely while keeping shop safety reminders prominent, and collapsed secondary tools into a drawer.
+                </p>
+              </figcaption>
+            </figure>
+          </li>
+
+          <li class="timeline-card">
+            <figure>
+              <img
+                src="images/app-plan-overview.jpg"
+                alt="Shipped Wally v2 web app styled in Harvey Mudd MAKE gold and dark charcoal showing Plan Overview mode, visual Mermaid block diagram, and Step-by-Step Build navigation"
+                width="1280"
+                height="820"
+                loading="lazy"
+              >
+              <figcaption>
+                <span class="step-pill">Stage 4 &bull; Shipped Version</span>
+                <h3>HMC MAKE-Styled Wally v2</h3>
+                <p>
+                  Restyled after <code>make.hmc.edu</code> with private student accounts, Discovery Interview &rarr; Plan Overview &rarr; Step-by-Step Build modes, visual Block Diagrams, Highlight-to-Ask quoting, forkable subsystem chats, and group progress tracking.
+                </p>
+              </figcaption>
+            </figure>
+          </li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- 6. HOW IT'S BUILT -->
+    <section id="architecture" class="section section-tinted" aria-labelledby="heading-built">
+      <article class="container">
+        <header class="section-header">
+          <p class="section-kicker">05 &bull; How It&rsquo;s Built</p>
+          <h2 id="heading-built">Architecture, Stack &amp; AI-Assisted Workflow</h2>
+          <p class="section-lead">
+            A lightweight full-stack web app engineered for fast mobile loads, honest error handling, durable database state, and zero automated LLM calls on page load.
+          </p>
+        </header>
+
+        <figure class="diagram-card">
+          <svg
+            class="arch-svg"
+            viewBox="0 0 880 280"
+            role="img"
+            aria-labelledby="arch-svg-title arch-svg-desc"
+          >
+            <title id="arch-svg-title">Wally System Architecture Diagram</title>
+            <desc id="arch-svg-desc">
+              Student browser using semantic HTML5, CSS3, and vanilla JavaScript communicates over REST JSON APIs with a FastAPI server hosted on Railway, which connects to the Google Gemini API for structured plan decomposition and step-scoped chat and to PostgreSQL via SQLModel for durable projects, steps, BOM items, forked chat threads, and team membership.
+            </desc>
+
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b87300" />
+              </marker>
+            </defs>
+
+            <!-- Client Box -->
+            <rect x="20" y="72" width="220" height="136" rx="14" fill="#181715" stroke="#f0a020" stroke-width="2.5" />
+            <text x="130" y="106" text-anchor="middle" fill="#f0a020" font-size="12" font-weight="700" letter-spacing="1">FRONTEND CLIENT</text>
+            <text x="130" y="132" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">Phone &amp; Desktop UI</text>
+            <text x="130" y="156" text-anchor="middle" fill="#d8d4cc" font-size="12.5">Semantic HTML5 &bull; CSS3</text>
+            <text x="130" y="176" text-anchor="middle" fill="#d8d4cc" font-size="12.5">Vanilla JS &bull; Lazy Mermaid SVG</text>
+            <text x="130" y="194" text-anchor="middle" fill="#f0a020" font-size="11">Zero page-load LLM calls</text>
+
+            <!-- Arrow 1 -->
+            <line x1="242" y1="140" x2="318" y2="140" stroke="#b87300" stroke-width="2.5" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+            <text x="280" y="128" text-anchor="middle" fill="#524d46" font-size="11.5" font-weight="600">REST / JSON</text>
+
+            <!-- Backend Box -->
+            <rect x="324" y="54" width="232" height="172" rx="14" fill="#ffffff" stroke="#181715" stroke-width="2.5" />
+            <text x="440" y="86" text-anchor="middle" fill="#b87300" font-size="12" font-weight="700" letter-spacing="1">RAILWAY CLOUD SERVER</text>
+            <text x="440" y="112" text-anchor="middle" fill="#181715" font-size="17" font-weight="700">FastAPI Backend</text>
+            <text x="440" y="138" text-anchor="middle" fill="#46423c" font-size="12.5">Auth Sessions (HttpOnly Cookie)</text>
+            <text x="440" y="158" text-anchor="middle" fill="#46423c" font-size="12.5">Discovery, Plan &amp; Build Routers</text>
+            <text x="440" y="178" text-anchor="middle" fill="#46423c" font-size="12.5">Forked Threads &amp; Team Roles</text>
+            <text x="440" y="204" text-anchor="middle" fill="#b87300" font-size="11.5" font-weight="700">120 Automated Pytest Checks</text>
+
+            <!-- Arrow 2 Top -->
+            <line x1="558" y1="104" x2="634" y2="74" stroke="#b87300" stroke-width="2.5" marker-end="url(#arrow)" />
+            <!-- Arrow 2 Bottom -->
+            <line x1="558" y1="176" x2="634" y2="204" stroke="#b87300" stroke-width="2.5" marker-end="url(#arrow)" />
+
+            <!-- Gemini Box -->
+            <rect x="640" y="20" width="220" height="106" rx="14" fill="#fff7e6" stroke="#f0a020" stroke-width="2.5" />
+            <text x="750" y="48" text-anchor="middle" fill="#9a5c00" font-size="11.5" font-weight="700" letter-spacing="1">NEW EXTERNAL API</text>
+            <text x="750" y="72" text-anchor="middle" fill="#181715" font-size="16" font-weight="700">Google Gemini API</text>
+            <text x="750" y="94" text-anchor="middle" fill="#46423c" font-size="12">Pydantic Structured Plans,</text>
+            <text x="750" y="112" text-anchor="middle" fill="#46423c" font-size="12">Diagrams &amp; Scoped Q&amp;A</text>
+
+            <!-- Postgres Box -->
+            <rect x="640" y="154" width="220" height="106" rx="14" fill="#f5f3ee" stroke="#181715" stroke-width="2" />
+            <text x="750" y="182" text-anchor="middle" fill="#524d46" font-size="11.5" font-weight="700" letter-spacing="1">DURABLE STORAGE</text>
+            <text x="750" y="206" text-anchor="middle" fill="#181715" font-size="16" font-weight="700">PostgreSQL + SQLModel</text>
+            <text x="750" y="228" text-anchor="middle" fill="#46423c" font-size="12">Users, Projects, Steps, BOM,</text>
+            <text x="750" y="246" text-anchor="middle" fill="#46423c" font-size="12">Chat Forks &amp; Team Members</text>
+          </svg>
+          <figcaption class="media-caption">
+            Explicit-trigger request path: browsing projects and stockrooms queries PostgreSQL directly; Gemini is invoked only when the student clicks generate or sends a message.
+          </figcaption>
+        </figure>
+
+        <ul class="stack-grid">
+          <li class="stack-card">
+            <h3>Core Stack</h3>
+            <p>
+              <strong>FastAPI</strong> (Python), <strong>PostgreSQL + SQLModel</strong>, pure semantic
+              <strong>HTML5 / CSS3 / Vanilla JS</strong> (no frontend framework, zero <code>&lt;div&gt;</code> soup),
+              and automated deployment on <strong>Railway</strong>.
+            </p>
+          </li>
+          <li class="stack-card">
+            <h3>The New API</h3>
+            <p>
+              <strong>Google Gemini API</strong> (<code>google-genai</code> SDK) using strict Pydantic JSON schemas for
+              discovery questions, sequential shop operations, campus-vs-external BOMs, Mermaid diagrams, and step-scoped conversational chat.
+            </p>
+          </li>
+          <li class="stack-card">
+            <h3>Built With AI Coding Agents</h3>
+            <p>
+              Built iteratively with <strong>Antigravity</strong> and <strong>Claude Code</strong> across vertical-slice pull requests,
+              anchored by a shared engineering contract (<code>CLAUDE.md</code>), a running <code>PROCESS.md</code> journal, and 120 automated pytest &amp; UI checks verifying every change.
+            </p>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 7. ABOUT YOU -->
+    <section id="about" class="section" aria-labelledby="heading-about">
+      <article class="container about-box">
+        <header class="section-header">
+          <p class="section-kicker">06 &bull; About Me</p>
+          <h2 id="heading-about">Nathan Noronha</h2>
+        </header>
+        <p class="about-bio">
+          Engineering student at Harvey Mudd College building tools that lower the barrier between having a creative hardware idea and walking into the shop with confidence. Built Wally for <strong>E190BO: AI-Amplified Prototyping</strong>.
+        </p>
+        <ul class="about-links" aria-label="Project and profile links">
+          <li>
+            <a class="link-pill link-pill-primary" href="https://e190-final-project-production.up.railway.app" target="_blank" rel="noopener noreferrer">
+              Live Wally App &rarr;
+            </a>
+          </li>
+          <li>
+            <a class="link-pill" href="https://github.com/nate-noronha/E190-Final-Project" target="_blank" rel="noopener noreferrer">
+              App GitHub Repository
+            </a>
+          </li>
+          <li>
+            <a class="link-pill" href="https://github.com/nate-noronha" target="_blank" rel="noopener noreferrer">
+              GitHub Profile (@nate-noronha)
+            </a>
+          </li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="container">
+      Wally &bull; Harvey Mudd College E190BO Final Project &bull; Built with plain HTML &amp; CSS for fast mobile Demo Day access.
+    </p>
+  </footer>
+</body>
+</html>
